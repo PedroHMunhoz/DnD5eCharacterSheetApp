@@ -2,22 +2,28 @@ import CharacterCore from '@/components/CharacterCore';
 import CharacterHeader from '@/components/CharacterHeader';
 import CharacterSideStats from '@/components/CharacterSideStats';
 import ProgressBar from '@/components/ProgressBar';
-import { useThemeColor } from '@/hooks/use-theme-color';
+import { CharacterInfo } from '@/src/types/types';
 import { StyleSheet, View } from 'react-native';
 
 export default function MainCharacterInformation() {
-  const background = useThemeColor({}, 'background');
-  const text = useThemeColor({}, 'text');
+  const characterInfo: CharacterInfo = {
+    currentHP: 42,
+    maxHP: 51,
+    currentHitDice: 6,
+    maxHitDice: 6,
+    armorClass: 18,
+    speed: 9,
+    initiative: 3,
+    proficiency: 3,
+    avatarImageURL: 'https://placecage.lucidinternets.com/700/600',
+  };
   return (
     <View style={styles.card}>
-      {/* LINHA SUPERIOR */}
       <View style={styles.topRow}>
-        {/* ESQUERDA */}
         <View style={styles.left}>
-          <CharacterHeader name="Nicolas" classInfo="Paladino 5 / Bruxo 1" />
+          <CharacterHeader name="Nicolas Burger King" classInfo="Paladino 5 / Bruxo 1" />
         </View>
 
-        {/* DIREITA */}
         <View style={styles.right}>
           <CharacterSideStats level={6} />
         </View>
@@ -27,7 +33,7 @@ export default function MainCharacterInformation() {
         <ProgressBar current={34000} max={48000} />
       </View>
 
-      <CharacterCore />
+      <CharacterCore characterInfo={characterInfo} />
     </View>
   );
 }

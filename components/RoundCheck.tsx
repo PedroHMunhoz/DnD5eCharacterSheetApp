@@ -9,7 +9,11 @@ export default function RoundCheck({ color }: { color: string }) {
   return (
     <Pressable
       onPress={() => setActive(!active)}
-      style={[styles.circle, active && { backgroundColor: color }, { borderColor }]}
+      style={[
+        styles.circle,
+        active && { backgroundColor: color, borderColor: color },
+        { borderColor },
+      ]}
     />
   );
 }
