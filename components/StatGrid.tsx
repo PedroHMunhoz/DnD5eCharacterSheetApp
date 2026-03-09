@@ -1,39 +1,30 @@
+import { Stat } from '@/src/types/characterStats';
 import React from 'react';
-import { FlatList } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { StatCard } from './StatCard';
 
-type Stat = {
-  _id: string;
-  value: number;
-  mod: number;
-};
-
-type StatsGridProps = {
-  data: Stat[];
-};
-
-export function StatsGrid({ data }: StatsGridProps) {
-  const numColumns = 1;
-
-  const statLabels = [
-    'Força',
-    'Destreza',
-    'Constituição',
-    'Inteligência',
-    'Sabedoria',
-    'Carisma',
-  ];
+export function StatsGrid({ stats }: { stats: Stat[] }) {
+  const statLabels = ['FOR', 'DES', 'CON', 'INT', 'SAB', 'CAR'];
 
   return (
-    <FlatList
-      data={data}
-      key={numColumns}
-      keyExtractor={(item, index) => item._id}
-      numColumns={numColumns}
-      renderItem={({ item, index }) => (
-        <StatCard label={statLabels[index]} value={item.value} mod={item.mod} />
-      )}
-      contentContainerStyle={{ alignItems: 'flex-start' }}
-    />
+    <View style={styles.grid}>
+      {stats.map((item, index) => (
+        <StatCard
+          key={index}
+          label={statLabels[index]}
+          value={item.value}
+          mod={item.mod}
+          save={item.save}
+        />
+      ))}
+    </View>
   );
 }
+
+const styles = StyleSheet.create({
+  grid: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    justifyContent: 'center',
+  },
+});

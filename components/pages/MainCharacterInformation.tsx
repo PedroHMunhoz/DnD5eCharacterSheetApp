@@ -3,7 +3,7 @@ import CharacterHeader from '@/components/CharacterHeader';
 import CharacterSideStats from '@/components/CharacterSideStats';
 import ProgressBar from '@/components/ProgressBar';
 import { CharacterInfo } from '@/src/types/types';
-import { StyleSheet, View } from 'react-native';
+import { ScrollView, StyleSheet, View } from 'react-native';
 
 export default function MainCharacterInformation() {
   const characterInfo: CharacterInfo = {
@@ -18,23 +18,31 @@ export default function MainCharacterInformation() {
     avatarImageURL: 'https://placecage.lucidinternets.com/700/600',
   };
   return (
-    <View style={styles.card}>
-      <View style={styles.topRow}>
-        <View style={styles.left}>
-          <CharacterHeader name="Nicolas Burger King" classInfo="Paladino 5 / Bruxo 1" />
+    <ScrollView
+      contentContainerStyle={{ padding: 4 }}
+      showsVerticalScrollIndicator={true}
+    >
+      <View style={styles.card}>
+        <View style={styles.topRow}>
+          <View style={styles.left}>
+            <CharacterHeader
+              name="Nicolas Burger King"
+              classInfo="Paladino 5 / Bruxo 1"
+            />
+          </View>
+
+          <View style={styles.right}>
+            <CharacterSideStats level={6} />
+          </View>
         </View>
 
-        <View style={styles.right}>
-          <CharacterSideStats level={6} />
+        <View style={styles.xpContainer}>
+          <ProgressBar current={34000} max={48000} />
         </View>
-      </View>
 
-      <View style={styles.xpContainer}>
-        <ProgressBar current={34000} max={48000} />
+        <CharacterCore characterInfo={characterInfo} />
       </View>
-
-      <CharacterCore characterInfo={characterInfo} />
-    </View>
+    </ScrollView>
   );
 }
 

@@ -40,11 +40,11 @@ export default function HomeScreen() {
   };
 
   return (
-    <SafeAreaView edges={['top']} style={{ flex: 1 }}>
-      <View style={[styles.container, { backgroundColor: background }]}>
-        <TopNavBar activeScreen={activeScreen} onChange={setActiveScreen} />
+    <SafeAreaView edges={['top', 'bottom']} style={{ flex: 1 }}>
+      <TopNavBar activeScreen={activeScreen} onChange={setActiveScreen} />
 
-        <View style={styles.pageContainer}>{renderScreen()}</View>
+      <View style={[styles.container, { backgroundColor: background }]}>
+        {renderScreen()}
       </View>
     </SafeAreaView>
   );
@@ -53,10 +53,5 @@ export default function HomeScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-  },
-
-  pageContainer: {
-    flex: 1,
-    padding: 0,
   },
 });

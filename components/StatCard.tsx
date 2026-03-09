@@ -1,4 +1,4 @@
-import { useColorScheme } from '@/hooks/use-color-scheme';
+import { useThemeColor } from '@/hooks/use-theme-color';
 import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
@@ -6,41 +6,30 @@ type StatCardProps = {
   label: string;
   value: number;
   mod: number;
+  save: number;
 };
 
-export function StatCard({ label, value, mod }: StatCardProps) {
+export function StatCard({ label, value, mod, save }: StatCardProps) {
   const isPositive = mod >= 0;
-  const colorScheme = useColorScheme();
-  const isDark = colorScheme === 'dark';
-
-  const dynamicStyles = {
-    square: {
-      backgroundColor: isDark ? '#1c1c1e' : '#ffffff',
-      borderColor: isDark ? '#444' : '#333',
-    },
-    label: {
-      color: isDark ? '#ffffff' : '#000000',
-    },
-    value: {
-      color: isDark ? '#ffffff' : '#000000',
-    },
-    modLabel: {
-      color: isDark ? '#cccccc' : '#555555',
-    },
-  };
+  const textColor = useThemeColor({}, 'text');
+  const borderColor = useThemeColor({}, 'tint');
 
   return (
     <View style={styles.wrapper}>
-      <View style={[styles.square, dynamicStyles.square]}>
-        <Text style={[styles.label, dynamicStyles.label]}>{label}</Text>
-        <Text style={[styles.value, dynamicStyles.value]}>{value}</Text>
-      </View>
+      <View style={[styles.square, { borderColor }]}>
+        <Text style={[styles.label, , { color: textColor }]}>{label}</Text>
+        <Text style={[styles.value, , { color: textColor }]}>{value}</Text>
 
-      <View style={styles.modContainer}>
-        <Text style={[styles.modLabel, dynamicStyles.modLabel]}>Mod: </Text>
         <Text style={[styles.modValue, { color: isPositive ? '#2ecc71' : '#e74c3c' }]}>
           {isPositive ? `+${mod}` : mod}
         </Text>
+
+        <View style={styles.saveContainer}>
+          <Text style={[styles.saveLabel, , { color: textColor }]}>TR: </Text>
+          <Text style={[styles.saveValue, { color: isPositive ? '#2ecc71' : '#e74c3c' }]}>
+            {isPositive ? `+${save}` : save}
+          </Text>
+        </View>
       </View>
     </View>
   );
@@ -49,35 +38,38 @@ export function StatCard({ label, value, mod }: StatCardProps) {
 const styles = StyleSheet.create({
   wrapper: {
     alignItems: 'center',
-    margin: 8,
+    margin: 10,
   },
   square: {
-    width: 80,
-    height: 90,
-    borderWidth: 2,
+    width: 90,
+    height: 120,
+    borderWidth: 1,
     justifyContent: 'center',
     alignItems: 'center',
-    borderRadius: 8,
+    borderRadius: 10,
     paddingTop: 4,
   },
   label: {
-    fontSize: 12,
-    fontWeight: '600',
+    fontSize: 14,
     marginBottom: 4,
   },
   value: {
-    fontSize: 26,
-    fontWeight: 'bold',
+    fontSize: 16,
   },
-  modContainer: {
+  saveContainer: {
     flexDirection: 'row',
-    marginTop: 6,
-  },
-  modLabel: {
-    fontSize: 14,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   modValue: {
-    fontSize: 14,
+    fontSize: 26,
+    fontWeight: '600',
+  },
+  saveLabel: {
+    fontSize: 12,
+  },
+  saveValue: {
+    fontSize: 16,
     fontWeight: '600',
   },
 });
